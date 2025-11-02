@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kilometers to Price Prediction</title>
+    <script src="script.js"></script>
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f8f9fa;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+            padding: 25px;
+            width: 320px;
+            text-align: center;
+        }
+        h2 {
+            margin-bottom: 20px;
+            color: #0e29f5;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #2d08e7;
+        }
+        input[type="number"], select {
+            width: 90%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+        input[type="button"] {
+            background-color: #0c0c0c;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 16px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        input[type="button"]:hover {
+            background-color: #218838;
+        }
+        #result {
+            margin-top: 20px;
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #333;
+        }
+        #car-preference {
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Cab Price Estimator</h2>
+        
+        <!-- Input for Distance -->
+        <label for="kms">Enter Distance (km):</label>
+        <input type="number" id="kms" name="kms" min="0" step="0.1" placeholder="e.g., 5.5" required>
+
+        <!-- Select Car Preference -->
+        <label for="car-preference">Choose Car Preference (Based on Number of People):</label>
+        <select id="car-preference" name="car-preference" required>
+            <option value="1">1 Person</option>
+            <option value="2">2 Persons </option>
+            <option value="3">3 Persons </option>
+            <option value="4">4 Persons </option>
+            <option value="5">5 Persons </option>
+            <option value="6">6 Persons </option>
+            <option value="7">7 Persons </option>
+            <option value="8">8 Persons </option>
+        </select>
+
+        <input type="button" value="Predict Fare" onclick="predictPrice()">
+        <div id="result"></div>
+    </div>
+
+    <script>
+        function predictPrice() {
+            const kms = document.getElementById('kms').value;
+            const carPreference = document.getElementById('car-preference').value;
+            let price;
+
+            if (kms && kms > 0) {
+                const baseFare = 20; // Fixed base charge
+                const perKmRate = 12; // Charge per km
+
+                // Adjust price based on car preference
+                let carTypeRate = 0;
+                switch(carPreference) {
+                    case '1': // Compact Car
+                        carTypeRate = 10;
+                        break;
+                    case '2': // Sedan
+                        carTypeRate = 12;
+                        break;
+                    case '3': // SUV for 3 persons
+                    case '4': // SUV for 4 persons
+                        carTypeRate = 15;
+                        break;
+                    case '5': // Minivan for 5 persons
+                    case '6': // Minivan for 6 persons
+                        carTypeRate = 22;
+                        break;
+                    case '7': // Large Van for 7 persons
+                    case '8': // Large Van for 8 persons
+                        carTypeRate = 30;
+                        break;
+                }
+
+                // Calculate total price
+                price = baseFare + (kms * perKmRate) + carTypeRate;
+                document.getElementById('result').innerText = `Estimated Fare: ₹${price.toFixed(2)} for ${carPreference} person(s).`;
+            } else {
+                document.getElementById('result').innerText = 'Please enter a valid distance.';
+            }
+        }
+
+        
+    </script>
+
+</body>
+</html>

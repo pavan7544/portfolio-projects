@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ticket Information</title>
+    <script src="script.js"></script>
+
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f9fa;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 650px;
+            margin: auto;
+            background: linear-gradient(135deg, #6a11cb, #2575fc);
+            border-radius: 10px;
+            box-shadow: 0 6px 30px rgba(0, 0, 0, 0.15);
+            padding: 30px;
+            color: white;
+        }
+        h1 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        p {
+            line-height: 1.8;
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+        .back-button {
+            display: inline-block;
+            padding: 12px 18px;
+            background-color: #28a745;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            text-align: center;
+        }
+        .back-button:hover {
+            background-color: #218838;
+        }
+        .ticket-info {
+            background-color: rgba(0, 0, 0, 0.6);
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 20px;
+        }
+        .ticket-info p {
+            font-size: 1.1rem;
+            margin: 10px 0;
+        }
+        .ticket-info strong {
+            color: #ffcc00;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Ticket Information</h1>
+        <div class="ticket-info" id="ticketDetails"></div>
+        <a href="index.html" class="back-button">Back to Booking</a>
+    </div>
+
+    <script>
+        // Function to get query parameters from the URL
+        function getQueryParams() {
+            const params = {};
+            const queryString = window.location.search.substring(1);
+            const regex = /([^&=]+)=([^&]*)/g;
+            let m;
+
+            while (m = regex.exec(queryString)) {
+                params[decodeURIComponent(m[1])] = decodeURIComponent(m[2]);
+            }
+            return params;
+        }
+
+        // Display ticket information
+        function displayTicketInfo() {
+            const params = getQueryParams();
+            const ticketDetails = `
+                <p><strong>From Location:</strong> ${params.from}</p>
+                <p><strong>To Location:</strong> ${params.to}</p>
+                <p><strong>Travel Time:</strong> ${params.time}</p>
+            `;
+            document.getElementById('ticketDetails').innerHTML = ticketDetails;
+        }
+
+        // Call the function to display ticket info on page load
+        displayTicketInfo();
+    </script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RideEase - car Booking</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+    <!-- External CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="header-container">
+        <nav>
+            <a href="index.html" class="active">Home</a>
+            <a href="prize estimation.html">Price Estimate</a>
+            <a href="ticket.html">Ticket Info</a>
+        </nav>
+
+        <ul class="auth-links">
+            <li><a href="sigin.html">Login</a></li>
+            <li><a href="sigin.html">Sign up</a></li>
+        </ul>
+    </div>
+</header>
+  
+<!-- Main Content -->
+<div class="main-section">
+    <div class="form-box">
+        <h1>Book Your Ride Now</h1>
+        <p>Fast & Affordable Luxury Rides at Your Fingertips</p>
+
+        <form id="bookingForm">
+            <label for="from">Pickup Location:</label>
+            <input type="text" id="from" name="from" placeholder="Enter pickup location" required>
+
+            <label for="to">Drop Location:</label>
+            <input type="text" id="to" name="to" placeholder="Enter drop location" required>
+
+            <label for="time">Pick up time:</label>
+            <input type="time" id="time" name="time" required>
+
+            <label for="car-preference">Car Preference (Based on Number of People):</label>
+            <select id="car-preference" name="car-preference" required>
+                <option value="1">1 Person </option>
+                <option value="2">2 Persons </option>
+                <option value="3">3 Persons </option>
+                <option value="4">4 Persons </option>
+                <option value="5">5 Persons </option>
+                <option value="6">6 Persons </option>
+                <option value="7">7 Persons</option>
+                <option value="8">8 Persons </option>
+            </select>
+
+            <button type="submit" class="btn">Book Ride</button>
+        </form>
+    </div>
+
+    <div class="image-box">
+        <img src="car book main.jpeg" alt="car Ride">
+    </div>
+</div>
+<!-- Footer -->
+<footer>
+    <div class="footer-container">
+        <div class="footer-links">
+            <a href="prize estimation.html">Price Estimate</a>
+            <a href="contact.html">Contact</a>
+            <a href="about.html">About Us</a>
+        </div>
+        <p>. Designed by K.Pavan SriRam Reddy. Contact: <a href="mailto:pavansriram7544@gmail.com">pavansriram7544@gmail.com</a></p>
+    </div>
+</footer>
+
+<script>
+    document.getElementById('bookingForm').addEventListener('submit', async function(event) {
+        event.preventDefault();
+        const from = document.getElementById('from').value;
+        const to = document.getElementById('to').value;
+        const time = document.getElementById('time').value;
+        const carPreference = document.getElementById('car-preference').value;
+
+        const response = await fetch('http://localhost:3000/api/book', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                from, to, time, carPreference
+            })
+        });
+
+        const result = await response.json();
+        alert(result.message || 'Ride booked successfully!');
+
+        // ✅ Redirect to ticket.html with booking details
+        window.location.href = `ticket.html?from=${encodeURIComponent(from)}&to=${encodeURIComponent(to)}&time=${encodeURIComponent(time)}&carPreference=${encodeURIComponent(carPreference)}`;
+    });
+</script>
+
+
+</body>
+</html>
